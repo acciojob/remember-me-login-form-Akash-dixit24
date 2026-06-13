@@ -1,50 +1,42 @@
-//your JS code here. If required.
 const form = document.getElementById("login-form");
-const usernameInput = document.getElementById("username");
-const passwordInput = document.getElementById("password");
+const username = document.getElementById("username");
+const password = document.getElementById("password");
 const checkbox = document.getElementById("checkbox");
 const existingBtn = document.getElementById("existing");
 
-// Check if credentials exist in localStorage
-function checkExistingUser() {
-    const savedUsername = localStorage.getItem("username");
-    const savedPassword = localStorage.getItem("password");
+// Show existing user button if credentials exist
+const savedUsername = localStorage.getItem("username");
+const savedPassword = localStorage.getItem("password");
 
-    if (savedUsername && savedPassword) {
-        existingBtn.style.display = "block";
-    } else {
-        existingBtn.style.display = "none";
-    }
+if (savedUsername && savedPassword) {
+    existingBtn.style.display = "block";
 }
 
-// Initial check
-checkExistingUser();
-
-// Form submit
+// Form Submit
 form.addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const username = usernameInput.value;
-    const password = passwordInput.value;
-
-    alert(`Logged in as ${username}`);
+    const user = username.value;
+    const pass = password.value;
 
     if (checkbox.checked) {
-        localStorage.setItem("username", username);
-        localStorage.setItem("password", password);
+        localStorage.setItem("username", user);
+        localStorage.setItem("password", pass);
+        existingBtn.style.display = "block";
     } else {
         localStorage.removeItem("username");
         localStorage.removeItem("password");
+        existingBtn.style.display = "none";
     }
 
-    checkExistingUser();
+    alert(`Logged in as ${user}`);
 });
 
-// Login as existing user
+// Existing User Login
 existingBtn.addEventListener("click", function () {
-    const savedUsername = localStorage.getItem("username");
+    const storedUser = localStorage.getItem("username");
 
-    if (savedUsername) {
-        alert(`Logged in as ${savedUsername}`);
+    if (storedUser) {
+        alert(`Logged in as ${storedUser}`);
     }
 });
